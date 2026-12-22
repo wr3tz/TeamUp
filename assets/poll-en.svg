@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="230" viewBox="0 0 900 230" role="img" aria-labelledby="title">
+  <title id="title">Fri 19:00 — 4 · Sat 18:00 — 7 · Sun 12:00 — 5</title>
+  <rect width="900" height="230" rx="26" fill="#171643"/>
+  <g font-family="Arial, sans-serif" font-weight="700" font-size="24">
+    <g transform="translate(34 36)">
+      <text y="25" fill="#fafaff">Fri 19:00</text>
+      <rect x="156" y="6" width="420" height="20" rx="10" fill="#373462"/>
+      <rect x="156" y="6" width="240" height="20" rx="10" fill="#9a9aff"/>
+      <text x="606" y="25" fill="#fafaff">4</text>
+    </g>
+    <g transform="translate(34 98)">
+      <text y="25" fill="#fafaff">Sat 18:00</text>
+      <rect x="156" y="6" width="420" height="20" rx="10" fill="#373462"/>
+      <rect x="156" y="6" width="420" height="20" rx="10" fill="#baff22"/>
+      <text x="606" y="25" fill="#fafaff">7</text>
+      <rect x="656" y="-6" width="174" height="44" rx="22" fill="#baff22"/>
+      <path d="M675 16l6 6 12-13" stroke="#171643" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="756" y="23" text-anchor="middle" fill="#171643" font-size="21">Selected</text>
+    </g>
+    <g transform="translate(34 160)">
+      <text y="25" fill="#fafaff">Sun 12:00</text>
+      <rect x="156" y="6" width="420" height="20" rx="10" fill="#373462"/>
+      <rect x="156" y="6" width="300" height="20" rx="10" fill="#9a9aff"/>
+      <text x="606" y="25" fill="#fafaff">5</text>
+    </g>
+  </g>
+</svg>
