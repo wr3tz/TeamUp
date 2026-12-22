@@ -2,13 +2,13 @@
 
 [![TeamUp](assets/welcome.jpg)](https://t.me/Teammup_bot)
 
-# TeamUp · Plan a meetup in Telegram
+# TeamUp
 
-I built TeamUp because arranging a game with friends meant calling everyone twice. Now I send one link. Friends mark every time they can make it, then confirm once the group has a date.
+Plan a meetup in Telegram. Friends vote on times, then confirm attendance. Share an invitation link or add the bot to a group.
 
-[**Open TeamUp →**](https://t.me/Teammup_bot)　 · 　`TypeScript` `Cloudflare Workers` `D1` `Telegram Bot API`
+`TypeScript` · `Cloudflare Workers` · `D1` · [MIT](LICENSE)
 
-## A game of three-on-three
+## Three-on-three on Saturday
 
 A court costs **₴1,200** and there are six spots. You suggest three times in Kyiv and share the poll in a chat.
 
@@ -22,18 +22,35 @@ Saturday at 18:00 wins. Seven people can make it. If six confirm, each owes **�
 2. Share the invite link or organise the meetup in a group with `/team`. Friends can select multiple times. The earliest future option wins a tie.
 3. Check `/events` for the result, RSVPs and cost per person. Turn on `/notify` for reminders. Use `/language` to switch languages.
 
-## Under the hood
+## Run locally
 
-- **Telegram webhooks** deliver updates to a TypeScript Worker. A scheduled job closes polls and processes reminders every minute.
-- **Cloudflare D1** stores votes separately from RSVPs. Duplicate updates are ignored. A schedule change invalidates pending reminders for the old date.
-- **Time and money** use UTC and integer kopiykas. The bot displays local time and calculates each share down to the last kopiyka. It never takes payments.
+Use Node.js 22.19 or later. The test suite runs against a temporary D1 database with a fake Telegram client. It needs no account or bot token.
 
-## What I tested
+```sh
+git clone https://github.com/wr3tz/TeamUp.git
+cd TeamUp
+npm ci
+npm run check
+```
 
-In an isolated D1 run, 50 simulated guests produced 200 updates including 50 retries. Ten places went to confirmed players, 40 to the waitlist. This exercise used a simulated Telegram transport.
+To try a bot of your own, create one with `/newbot` in [@BotFather](https://t.me/BotFather). Use a separate bot with no webhook. The setup prompt hides the token and saves it in `.dev.vars`.
 
----
+```sh
+npm run setup
+npm run bot
+```
 
-[**Try the bot ↗**](https://t.me/Teammup_bot)  ·  [@wr3tz](https://github.com/wr3tz)
+Open your bot in Telegram and send `/start`. Stop polling with Ctrl+C.
 
-Public project overview · Source repository is private
+[Deployment · Cloudflare Workers](docs/deployment.md) · [Privacy](docs/privacy.md)
+
+## Code map
+
+- [src/index.ts](src/index.ts) — Telegram updates and scheduled work
+- [src/bot.ts](src/bot.ts) — Conversation flow
+- [src/store.ts](src/store.ts) · [src/jobs.ts](src/jobs.ts) — Polls, RSVPs and delivery queue
+- [src/i18n](src/i18n) — Message translations
+
+## Tests
+
+`npm run test:load` simulates 50 guests and 200 updates, including 50 retries. With ten spots, the expected result is ten confirmed players and 40 on the waitlist.
